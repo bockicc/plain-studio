@@ -3,7 +3,7 @@ import type { NavItem } from '../types';
 export const SITE = {
   name: 'Plain Studio',
   tagline: 'Photo editing & natural color',
-  email: 'contact@plainstudio.studio',
+  email: 'plainstudio.rs@gmail.com',
   // No personal name is used anywhere on the site.
 } as const;
 
