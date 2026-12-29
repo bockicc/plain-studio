@@ -6,11 +6,15 @@ import { hasErrors, LIMITS, normalizePayload, validateInquiry, type InquiryPaylo
 const PORT = Number(process.env.PORT ?? 8787);
 const allowedOrigins = (process.env.CORS_ORIGIN ?? '')
   .split(',')
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 function corsHeaders(origin: string | null): HeadersInit {
-  const allowOrigin = origin && (allowedOrigins.length === 0 || allowedOrigins.includes(origin)) ? origin : (allowedOrigins[0] ?? '*');
+  const normalizedOrigin = origin?.replace(/\/+$/, '') ?? null;
+  const allowAny = allowedOrigins.length === 0 || allowedOrigins.includes('*');
+  const isAllowed = allowAny || (normalizedOrigin !== null && allowedOrigins.includes(normalizedOrigin));
+  const allowOrigin = isAllowed ? (origin ?? '*') : 'null';
+
   return {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',

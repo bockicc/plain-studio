@@ -32,6 +32,7 @@ jobs:
       - name: Build frontend
         env:
           VITE_BASE: /plain-studio/
+          VITE_INQUIRY_API_URL: ${{ vars.VITE_INQUIRY_API_URL }}
         run: bun run build
 
       - name: Configure Pages
