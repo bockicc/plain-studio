@@ -11,8 +11,16 @@ const initialValues: ContactFormValues = {
 
 type SubmitResult = { ok: true; id?: number | null };
 
+function resolveInquiryApiUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  // Accept either the full endpoint (.../api/inquiries) or the API base URL.
+  if (/\/api\/inquiries$/i.test(trimmed)) return trimmed;
+  return `${trimmed}/api/inquiries`;
+}
+
 async function submitContactBrief(values: ContactFormValues, locale: Locale): Promise<SubmitResult> {
-  const apiUrl = (import.meta.env.VITE_INQUIRY_API_URL ?? '').trim();
+  const apiUrl = resolveInquiryApiUrl(import.meta.env.VITE_INQUIRY_API_URL ?? '');
 
   if (!apiUrl) {
     throw new Error('unconfigured');
