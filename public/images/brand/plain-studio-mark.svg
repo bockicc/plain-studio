@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- P -->
+  <path d="M6.75 18.5V5.5H12.1C14.35 5.5 15.9 6.95 15.9 8.95C15.9 10.95 14.35 12.4 12.1 12.4H6.75" stroke="#F2EFEB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- S top arm -->
+  <path d="M17.25 7.85C16.55 6.35 15.15 5.5 13.35 5.5" stroke="#F2EFEB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- S body -->
+  <path d="M10.1 12.4H13.35C15.55 12.4 17.25 13.75 17.25 15.85C17.25 17.95 15.55 19.2 13.25 19.2H9.7C8.55 19.2 7.55 18.85 6.75 18.2" stroke="#F2EFEB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Calibration accent -->
+  <circle cx="12.15" cy="12.4" r="1.05" fill="#5F8F98"/>
+</svg>
