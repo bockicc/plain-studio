@@ -8,15 +8,21 @@ import type { GalleryCategory, GalleryItem } from '../../types';
 import { cn } from '../../lib/cn';
 
 // Explicit editorial mosaic slots (decoupled from image aspect metadata).
-// 12-col desktop rows: 7+5, 5+7, 7+5 (balanced, no single-card stacking).
+// 12-col desktop rows: 7+5, 5+7, 7+5. Tall crops are softened on small screens to reduce
+// aggressive cropping of landscape sources; final lone item spans full width on XL.
 const layoutSlots = [
-  { col: 'md:col-span-1 xl:col-span-7', mediaAspect: 'aspect-[5/4] xl:aspect-[4/3]' },
-  { col: 'md:col-span-1 xl:col-span-5', mediaAspect: 'aspect-[4/5]' },
-  { col: 'md:col-span-1 xl:col-span-5', mediaAspect: 'aspect-square xl:aspect-[4/5]' },
-  { col: 'md:col-span-1 xl:col-span-7', mediaAspect: 'aspect-[5/4] xl:aspect-[4/3]' },
-  { col: 'md:col-span-1 xl:col-span-7', mediaAspect: 'aspect-[5/4] xl:aspect-[4/3]' },
-  { col: 'md:col-span-1 xl:col-span-5', mediaAspect: 'aspect-square xl:aspect-[4/5]' },
+  { col: 'md:col-span-1 xl:col-span-7', mediaAspect: 'aspect-[4/3] xl:aspect-[4/3]' },
+  { col: 'md:col-span-1 xl:col-span-5', mediaAspect: 'aspect-[4/3] xl:aspect-[4/5]' },
+  { col: 'md:col-span-1 xl:col-span-5', mediaAspect: 'aspect-[4/3] xl:aspect-[4/5]' },
+  { col: 'md:col-span-1 xl:col-span-7', mediaAspect: 'aspect-[4/3] xl:aspect-[4/3]' },
+  { col: 'md:col-span-1 xl:col-span-7', mediaAspect: 'aspect-[4/3] xl:aspect-[4/3]' },
+  { col: 'md:col-span-1 xl:col-span-5', mediaAspect: 'aspect-[4/3] xl:aspect-[4/5]' },
 ] as const;
+
+const lastOddSlot = {
+  col: 'md:col-span-2 xl:col-span-12',
+  mediaAspect: 'aspect-[4/3] sm:aspect-[16/10] xl:aspect-[21/9]',
+} as const;
 
 export function SelectedEditsSection() {
   const { messages, locale } = useLocale();
@@ -100,7 +106,8 @@ export function SelectedEditsSection() {
         <motion.div id="works-grid" layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 items-stretch">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, i) => {
-              const slot = layoutSlots[i % layoutSlots.length];
+              const isLastOdd = filtered.length % 2 === 1 && i === filtered.length - 1;
+              const slot = isLastOdd ? lastOddSlot : layoutSlots[i % layoutSlots.length];
               return (
                 <motion.div
                   key={item.id}

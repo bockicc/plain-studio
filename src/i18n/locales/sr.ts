@@ -153,6 +153,9 @@ export const sr: Messages = {
       responseLabel: 'Očekivan odgovor',
       responseValue: 'U roku od 1–2 radna dana',
       note: 'Na ovom sajtu nije objavljeno lično ime — komunikacija se vodi kroz Plain Studio.',
+      mailtoLabel: 'Otvori pripremljen email',
+      mailtoSubject: 'Plain Studio upit',
+      mailtoBody: 'Zdravo Plain Studio,\n\nŽeleo/želela bih da pošaljem upit za obradu fotografija.\n\nProjekat / fajlovi:\nŽeljeni izgled:\nRok:\n\nHvala,',
     },
   },
   footer: {

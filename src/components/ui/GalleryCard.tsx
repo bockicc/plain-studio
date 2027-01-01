@@ -30,7 +30,7 @@ const aspectClass: Record<string, string> = {
 export function GalleryCard({
   item,
   locale,
-  categoryLabel,
+  categoryLabel: _categoryLabel,
   viewLabel,
   compareLabel,
   beforeLabel,
@@ -40,6 +40,7 @@ export function GalleryCard({
   mediaAspectClassName,
   className,
 }: Props) {
+  void _categoryLabel;
   const showInlineCompare = displayMode === 'compare-inline' && item.compare;
   const mediaAspect = mediaAspectClassName ?? aspectClass[item.aspect] ?? aspectClass.landscape;
 
@@ -83,16 +84,13 @@ export function GalleryCard({
           </div>
         )}
 
-        <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2">
-          <span className="font-mono text-[10px] leading-none tracking-[0.1em] uppercase font-medium rounded-sm bg-black/58 text-white/92 px-2.5 py-1.5 backdrop-blur-md border border-white/12 shadow-[0_1px_8px_rgba(0,0,0,0.18)]">
-            {categoryLabel}
-          </span>
-          {item.compare && displayMode !== 'compare-inline' && (
+        {item.compare && displayMode !== 'compare-inline' && (
+          <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2">
             <span className="font-mono text-[10px] leading-none tracking-[0.1em] uppercase font-medium rounded-sm bg-black/42 text-white/90 px-2.5 py-1.5 backdrop-blur-md border border-white/12">
               {compareLabel}
             </span>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className={cn(
           'absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4',

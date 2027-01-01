@@ -5,9 +5,8 @@ import { useLocale } from '../../i18n';
 import { scrollToAnchor } from '../../lib/scroll';
 
 const HERO_IMAGE = {
-  // Local-first: place a file at public/images/hero/hero-01.jpg to override the fallback.
+  // Local-first hero asset (no external fallback, avoids 404/mixed-source behavior).
   src: './images/hero/hero-01.jpg',
-  fallbackSrc: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=80',
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -31,12 +30,6 @@ export function HeroSection() {
           className="h-full w-full object-cover object-[center_40%]"
           fetchPriority="high"
           decoding="async"
-          onError={(e) => {
-            const img = e.currentTarget;
-            if (img.dataset.fallbackApplied) return;
-            img.dataset.fallbackApplied = 'true';
-            img.src = HERO_IMAGE.fallbackSrc;
-          }}
         />
       </motion.div>
 

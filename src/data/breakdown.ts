@@ -1,6 +1,6 @@
 export type BreakdownMedia = {
   src: string;
-  fallbackSrc?: string;
+  fallbackSrc?: string; // optional legacy field; active data uses local-first assets only
   alt: { en: string; sr: string };
 };
 
@@ -20,12 +20,10 @@ export const BREAKDOWN_CASES: BreakdownCase[] = [
     title: { en: 'Overcast Crossing', sr: 'Oblačni prelaz' },
     before: {
       src: './images/breakdown/case-01-before.jpg',
-      fallbackSrc: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=70&sat=-30&con=-10',
       alt: { en: 'Golden Gate Bridge with a cargo ship under overcast clouds before color correction', sr: 'Golden Gate most sa teretnim brodom pod oblačnim nebom pre korekcije boja' },
     },
     after: {
       src: './images/breakdown/case-01-after.jpg',
-      fallbackSrc: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=82',
       alt: { en: 'Golden Gate Bridge with a cargo ship under overcast clouds after natural color correction', sr: 'Golden Gate most sa teretnim brodom pod oblačnim nebom posle prirodne korekcije boja' },
     },
     problem: {
@@ -46,12 +44,10 @@ export const BREAKDOWN_CASES: BreakdownCase[] = [
     title: { en: 'Quiet Harbor', sr: 'Mirna luka' },
     before: {
       src: './images/breakdown/case-02-before.jpg',
-      fallbackSrc: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=65&con=10',
       alt: { en: 'City skyline across the water before color correction', sr: 'Panorama grada preko vode pre korekcije boja' },
     },
     after: {
       src: './images/breakdown/case-02-after.jpg',
-      fallbackSrc: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=82',
       alt: { en: 'City skyline across the water after natural color correction', sr: 'Panorama grada preko vode posle prirodne korekcije boja' },
     },
     problem: {
@@ -72,12 +68,10 @@ export const BREAKDOWN_CASES: BreakdownCase[] = [
     title: { en: 'Clear Afternoon', sr: 'Vedro popodne' },
     before: {
       src: './images/breakdown/case-03-before.jpg',
-      fallbackSrc: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=68&sat=30',
       alt: { en: 'Golden Gate Bridge viewed from the coastal side before color correction', sr: 'Golden Gate most gledan sa obalske strane pre korekcije boja' },
     },
     after: {
       src: './images/breakdown/case-03-after.jpg',
-      fallbackSrc: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=82&sat=-8',
       alt: { en: 'Golden Gate Bridge viewed from the coastal side after natural color correction', sr: 'Golden Gate most gledan sa obalske strane posle prirodne korekcije boja' },
     },
     problem: {

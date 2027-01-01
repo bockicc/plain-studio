@@ -181,6 +181,15 @@ export function SiteFooter() {
                   >
                     {SITE.email}
                   </a>
+                  <a
+                    href={`mailto:${SITE.email}?subject=${encodeURIComponent(messages.contact.direct.mailtoSubject)}&body=${encodeURIComponent(messages.contact.direct.mailtoBody)}`}
+                    className="inline-flex items-center gap-2 text-sm text-fg-muted hover:text-fg transition-colors duration-300 underline decoration-border underline-offset-4"
+                  >
+                    <span>{messages.contact.direct.mailtoLabel}</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
                   <p className="text-sm text-fg-muted leading-relaxed">
                     {messages.contact.direct.responseValue}
                   </p>

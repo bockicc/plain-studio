@@ -151,6 +151,9 @@ export const en = {
       responseLabel: 'Typical response',
       responseValue: 'Within 1–2 business days',
       note: 'No personal name is published on this site — communication is handled through Plain Studio.',
+      mailtoLabel: 'Open prefilled email',
+      mailtoSubject: 'Plain Studio inquiry',
+      mailtoBody: 'Hello Plain Studio,\n\nI would like to ask about photo editing.\n\nProject / files:\nDesired look:\nDeadline:\n\nThank you,',
     },
   },
   footer: {

@@ -21,6 +21,9 @@ server/.env
 server/.env.*
 !server/.env.example
 
+# Local archive/staging assets (not for build/deploy)
+_archive/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
